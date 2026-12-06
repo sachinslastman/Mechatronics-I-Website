@@ -108,8 +108,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
 <section id="video">
   <h2>Video Demo</h2>
-  <!-- Replace with your embedded video (YouTube/Drive embed or <video controls src="...">) -->
-  <div class="placeholder">Embed final demo video here</div>
+
+  <figure>
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#000; border:1px solid var(--line); border-radius:4px;">
+      <source src="./final_product.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </figure>
 </section>
 
 <section id="model">
