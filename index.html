@@ -54,8 +54,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
 th{background:var(--soft);font-weight:600}
-pre{background:var(--code-bg);color:var(--code-ink);padding:16px;border-radius:4px;overflow-x:auto;font:13px/1.55 "IBM Plex Mono",monospace;margin:8px 0 16px}
-code{font-family:"IBM Plex Mono",monospace}
+pre{background:#f7f9fc;color:#1b2430;border:1px solid var(--line);padding:16px;border-radius:4px;overflow-x:auto;font:13px/1.55 "IBM Plex Mono",monospace;margin:8px 0 16px}code{font-family:"IBM Plex Mono",monospace}
 .status{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;margin-bottom:12px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -70,6 +69,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 .viewer-tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
 .viewer-tools button{font:13px "IBM Plex Sans",system-ui,sans-serif;padding:6px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;cursor:pointer}
 .viewer-tools button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Arduino-IDE-style syntax colors (light) */
+.hljs-comment{color:#7d8c93;font-style:italic}
+.hljs-keyword,.hljs-built_in,.hljs-title.function_{color:#cc6600}
+.hljs-literal,.hljs-type{color:#00979d}
+.hljs-number{color:#005c5f}
+.hljs-string{color:#2e7d32}
+.hljs-meta{color:#7b4fa0}
 </style>
 </head>
 <body>
@@ -180,8 +187,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
   <h3>LDR Reading Test</h3>
   <p>Reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor.</p>
-<pre><code>
-//LDR reading code
+<pre><code class="language-arduino">//LDR reading code
   
 const int LDR_PINS[4] = { A0, A1, A2, A3 };  // Location of the LDRs
 const int threshold = 70;
@@ -234,8 +240,7 @@ void loop() {
 
   <h3>Servo Test</h3>
   <p>Initializes the PWM servo driver and sets all servos to 90 degrees (straight up). After a few seconds, the servos sweep from left to right, with every other servo sweeping in reverse because they are physically linked.</p>
-<pre><code>
-  //Servo movement code
+<pre><code class="language-arduino">//Servo movement code
 
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
@@ -384,6 +389,10 @@ void loop() {
 
 </main>
 <footer>Mechatronics I Project | Sachin Lalka &amp; Jaylin Sambuaga</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/arduino.min.js"></script>
+<script>hljs.highlightAll();</script>
 
 <script type="module">
 import * as THREE from 'three';
