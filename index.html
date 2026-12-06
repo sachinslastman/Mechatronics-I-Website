@@ -136,32 +136,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
 <section id="system">
   <h2>System Diagram</h2>
+
   <figure>
-    <svg viewBox="0 0 760 230" role="img" aria-label="Signal diagram: four LDRs feed the Arduino, which sends I2C commands to a PWM servo driver that drives four servos" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif" font-size="14">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5cab"/></marker></defs>
-      <g fill="#fff" stroke="#0b5cab" stroke-width="1.5">
-        <rect x="10" y="30" width="150" height="60" rx="3"/>
-        <rect x="10" y="130" width="150" height="60" rx="3"/>
-        <rect x="260" y="70" width="170" height="90" rx="3" fill="#e7f0fb"/>
-        <rect x="520" y="70" width="110" height="90" rx="3"/>
-        <rect x="660" y="70" width="90" height="90" rx="3"/>
-      </g>
-      <g fill="#1b2430" text-anchor="middle">
-        <text x="85" y="55">LDR 1 &amp; 2</text><text x="85" y="75" font-size="12" fill="#5b6778">top-left, top-right</text>
-        <text x="85" y="155">LDR 3 &amp; 4</text><text x="85" y="175" font-size="12" fill="#5b6778">bottom-left, bottom-right</text>
-        <text x="345" y="108">Arduino</text><text x="345" y="128" font-size="12" fill="#5b6778">compare LDRs, decide tilt</text>
-        <text x="575" y="108">PWM servo</text><text x="575" y="126">driver</text>
-        <text x="705" y="108">4 servos</text><text x="705" y="126" font-size="12" fill="#5b6778">2 pairs</text>
-      </g>
-      <g stroke="#0b5cab" stroke-width="1.5" fill="none" marker-end="url(#ar)">
-        <path d="M160 60 H210 V100 H258"/><path d="M160 160 H210 V130 H258"/>
-        <path d="M430 115 H518"/><path d="M630 115 H658"/>
-      </g>
-      <g fill="#5b6778" font-size="12" text-anchor="middle">
-        <text x="195" y="22">analog in</text><text x="474" y="105">I2C</text><text x="644" y="105">PWM</text>
-      </g>
-    </svg>
-    <figcaption>Inputs: four analog LDR voltages. Processing: the Arduino compares the readings. Outputs: servo angles sent over I2C to the PWM driver. Servos in each pair move in mirrored directions because they are physically linked.</figcaption>
+    <img
+      src="./system_diagram.png"
+      alt="Dual-axis solar tracker system diagram"
+      style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain;"
+    >
   </figure>
 </section>
 
