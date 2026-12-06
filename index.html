@@ -259,7 +259,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ---- 3D viewer settings ------------------------------------------------
 const MODEL_URL  = './solar_module.glb';  // GLB file, same folder as this page
-const SPIN_SPEED = 0.7;                   // auto-rotate speed
+const SPIN_SPEED = 2;                   // auto-rotate speed
 const RESUME_MS  = 3000;                  // ms after letting go before spinning resumes
 // -----------------------------------------------------------------------
 
@@ -267,7 +267,6 @@ const box = document.getElementById('viewer');
 const msg = document.getElementById('viewer-msg');
 const msgText = document.getElementById('viewer-text');
 const bar = document.getElementById('progress-bar');
-const btnPan = document.getElementById('btn-pan');
 const btnReset = document.getElementById('btn-reset');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
