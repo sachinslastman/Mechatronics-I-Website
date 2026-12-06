@@ -116,8 +116,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
   <h2>CAD Model</h2>
   <div class="viewer" id="viewer">
     <div class="viewer-tools">
-      <button type="button" id="btn-pan" aria-pressed="false">Pan</button>
-      <button type="button" id="btn-reset">Reset view</button>
+      <button type="button" id="btn-reset">Reset View</button>
     </div>
     <div class="viewer-msg" id="viewer-msg">
       <div id="viewer-text">LOADING MODEL</div>
@@ -324,13 +323,6 @@ controls.addEventListener('end', () => {
   }
 });
 
-// Pan toggle: left-drag pans instead of rotating
-btnPan.addEventListener('click', () => {
-  const on = btnPan.getAttribute('aria-pressed') !== 'true';
-  btnPan.setAttribute('aria-pressed', on);
-  controls.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
-  controls.touches.ONE = on ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
-});
 
 // Resize to the container
 function resize() {
