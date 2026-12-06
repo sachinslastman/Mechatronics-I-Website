@@ -141,7 +141,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
     <img
       src="./system_diagram.png"
       alt="Dual-axis solar tracker system diagram"
-      style="width:120%; aspect-ratio:16/9; height:auto; object-fit:contain;"
+      style="width:150%; aspect-ratio:16/9; height:auto; object-fit:contain; margin-left:-25%;""
     >
   </figure>
 </section>
@@ -156,15 +156,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
   <!-- Fill in your real parts, quantities, and costs -->
   <table>
     <thead><tr><th>Part</th><th>Qty</th><th>Purpose</th><th>Cost</th></tr></thead>
-    <tbody>
+<tbody>
       <tr><td>Arduino Uno</td><td>1</td><td>Microcontroller</td><td>$11.99</td></tr>
       <tr><td>LDR Photoresistors</td><td>4</td><td>Light sensing</td><td>$0.29</td></tr>
-      <tr><td>2kΩ Resistors</td><td>4</td><td>Voltage dividers for LDRs</td><td>$0.22</td></tr>
-      <tr><td><a href="https://www.amazon.com/dp/B0CFJW653X?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">22 Gauge Wire</a></td><td>1</td><td>Wiring the LDRs</td><td>$12.99</td></tr>
-      <tr><td><a href="https://www.amazon.com/Micro-Servos-Helicopter-Airplane-Controls/dp/B07MLR1498/ref=sr_1_2?crid=2F81LUNYMPMYX&dib=eyJ2IjoiMSJ9.V6Lnlep--LkoBecmxD8idqmwTrZqJCnsuODSG7ZGMEqUKW_NSXkcGEX9acV3oZlxk5FUTZQTNWsL3xx4tW31dz4dOaOw1wPYcssY_C8JmPlHh-VTU8OYdNCaYwyb_plk7Yn0zhmC21WHSjJCCDY7uu74mN-TISqUKJpAnnzDdyzBhHKctrlYUYGWhsnTjqfzobscfxWHOqom-W0z1fR-3Yb-TSROLoVnJ--HcyW73CuFxXYSooruQlSNXqDhcQ7mUWnkUsfVguOdr9NVHtBcPYLRLJyhp1n3CQku64iPuOk.swUavPNLxurKkj2pr2cVgnrs6N5XNs3KxmZBpzCBre0&dib_tag=se&keywords=9g%2Bservo%2Bmotor&qid=1796532265&sprefix=9g%2Bservo%2Bmotor%2Caps%2C131&sr=8-2&th=1">9G Servo Motors</a></td><td>4</td><td>Panel tilt</td><td>$7.98</td></tr>
-      <tr><td><a href="https://www.amazon.com/Dorhea-PCA9685-Interface-Controller-Raspberry/dp/B07RMTN4NZ/ref=sr_1_1?crid=OXB8LZ6G2Q5Z&dib=eyJ2IjoiMSJ9.wssrvYzmPxMlauJhvIFpcJVrYDUM8NX8xnlxFR1p7CFXUrQLm8qDr7Dy-PzmkXd-a7fHGP980Vm4KH8iQcViOR9iVUeQgLSXcGB8Am9hTtvi7fMpjnG4ir0FtT-cl0iHuq4rsRhAUpLCxfpSMJfpeV_yby8fTR7pheRmI5EFJxG4zY11xa_qqNzpykAQnQ453gp2lhYZ7mSSLcSuPvDltecIFJCUq1m4F3YIoOyYhIM.F0LL9WJRiVWddYjgzfyPDU2P0ama3pySE_Kuyzu6WDQ&dib_tag=se&keywords=pca%2B9685&qid=1796532381&sprefix=pca%2B9685%2Caps%2C141&sr=8-1&th=1">PCA 9685 Servo Driver</a></td><td>1</td><td>Drives the servos</td><td>$6.59</td></tr>
-      <tr><td><a href="https://www.amazon.com/dp/B0FPLPJR6Y?ref=ppx_yo2ov_dt_b_fed_asin_title">5V 2A Power Supply</a></td><td>1</td><td>Power for servo driver</td><td>$9.98</td></tr>
-      <tr><td>3D-Printed Housing</td><td>1</td><td>Frame and gimbal</td><td>$4.07</td></tr>
+      <tr><td>2kΩ Resistors</td><td>4</td><td>Voltage dividers for the LDRs</td><td>$0.22</td></tr>
+      <tr><td><a href="https://www.amazon.com/dp/B0CFJW653X?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1" target="_blank" rel="noopener noreferrer">22 Gauge Wire</a></td><td>1</td><td>Wiring the LDRs and servos</td><td>$12.99</td></tr>
+      <tr><td><a href="https://www.amazon.com/Micro-Servos-Helicopter-Airplane-Controls/dp/B07MLR1498/ref=sr_1_2?crid=2F81LUNYMPMYX&dib=eyJ2IjoiMSJ9.V6Lnlep--LkoBecmxD8idqmwTrZqJCnsuODSG7ZGMEqUKW_NSXkcGEX9acV3oZlxk5FUTZQTNWsL3xx4tW31dz4dOaOw1wPYcssY_C8JmPlHh-VTU8OYdNCaYwyb_plk7Yn0zhmC21WHSjJCCDY7uu74mN-TISqUKJpAnnzDdyzBhHKctrlYUYGWhsnTjqfzobscfxWHOqom-W0z1fR-3Yb-TSROLoVnJ--HcyW73CuFxXYSooruQlSNXqDhcQ7mUWnkUsfVguOdr9NVHtBcPYLRLJyhp1n3CQku64iPuOk.swUavPNLxurKkj2pr2cVgnrs6N5XNs3KxmZBpzCBre0&dib_tag=se&keywords=9g%2Bservo%2Bmotor&qid=1796532265&sprefix=9g%2Bservo%2Bmotor%2Caps%2C131&sr=8-2&th=1" target="_blank" rel="noopener noreferrer">9G Servo Motors</a></td><td>4</td><td>Panel tilt</td><td>$7.98</td></tr>
+      <tr><td><a href="https://www.amazon.com/Dorhea-PCA9685-Interface-Controller-Raspberry/dp/B07RMTN4NZ/ref=sr_1_1?crid=OXB8LZ6G2Q5Z&dib=eyJ2IjoiMSJ9.wssrvYzmPxMlauJhvIFpcJVrYDUM8NX8xnlxFR1p7CFXUrQLm8qDr7Dy-PzmkXd-a7fHGP980Vm4KH8iQcViOR9iVUeQgLSXcGB8Am9hTtvi7fMpjnG4ir0FtT-cl0iHuq4rsRhAUpLCxfpSMJfpeV_yby8fTR7pheRmI5EFJxG4zY11xa_qqNzpykAQnQ453gp2lhYZ7mSSLcSuPvDltecIFJCUq1m4F3YIoOyYhIM.F0LL9WJRiVWddYjgzfyPDU2P0ama3pySE_Kuyzu6WDQ&dib_tag=se&keywords=pca%2B9685&qid=1796532381&sprefix=pca%2B9685%2Caps%2C141&sr=8-1&th=1" target="_blank" rel="noopener noreferrer">PCA 9685 Servo Driver</a></td><td>1</td><td>Drives the servos</td><td>$6.59</td></tr>
+      <tr><td><a href="https://www.amazon.com/dp/B0FPLPJR6Y?ref=ppx_yo2ov_dt_b_fed_asin_title" target="_blank" rel="noopener noreferrer">5V 2A Power Supply</a></td><td>1</td><td>Power for servo driver</td><td>$9.98</td></tr>
+      <tr><td><a href="https://amazon.com/gp/aw/d/B0G2GWD2NV?pd_rd_plhdr=t&hsa_cr_id=0&qid=1796535834&sr=1-2-5a5562f9-fdfd-4101-9f9d-d76aa9998432&i=aps&aref=8YmDv8rx5X&_encoding=UTF8&ref_=sbx__sbtcd2_asin_1_title&pf_rd_p=90f77631-9599-4fe0-95f8-a40adfe1c762&pf_rd_r=JYE2EKRZRR556FDKYHX9&pd_rd_wg=andLW&pd_rd_w=cXiyE&content-id=amzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762%3Aamzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762&pd_rd_r=d14b90b2-fd7f-4294-af24-b1e8fc9f6abb" target="_blank" rel="noopener noreferrer">PLA Filament</a></td><td>1</td><td>Material for the model</td><td>$4.07</td></tr>
+      <tr><td colspan="3"><strong>Total</strong></td><td><strong>$54.11</strong></td></tr>
     </tbody>
   </table>
 </section>
