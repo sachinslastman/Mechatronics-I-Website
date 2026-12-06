@@ -1,388 +1,429 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solar Module</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Axis Solar Tracker | Mechatronics I Project</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <script type="importmap">
 {
-    "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
 }
 </script>
-
 <style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --bg:#ffffff; --panel:#ffffff; --ink:#1b2430; --muted:#5b6778;
+  --line:#d3dae4; --accent:#0b5cab; --hero:#0d2a47; --hero-ink:#eaf1f8; --warn:#b45f06;
+  --code-bg:#0f1b2b; --code-ink:#d7e3f2; --viewer-bg:#ffffff; --soft:#f3f6fa;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,Arial,sans-serif}
+header.hero{
+  background-color:var(--hero);color:var(--hero-ink);padding:64px 24px 48px;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:24px 24px;border-bottom:4px solid var(--accent)}
+.wrap{max-width:960px;margin:0 auto}
+.hero p.course{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#9ec5ee}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:600}
+.hero p.sub{margin:0 0 16px;max-width:60ch;color:#c9d8e8}
+.hero p.team{margin:0;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#9ec5ee}
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+nav a{padding:12px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--accent);border-bottom-color:var(--accent);outline:none}
+main{padding:8px 16px 64px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:4px;margin:24px auto;max-width:960px;padding:28px}
+h2{margin:0 0 16px;font-size:22px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{margin:24px 0 8px;font-size:17px}
+p{margin:0 0 14px;max-width:75ch}
+.note{border-left:4px solid var(--warn);background:rgba(180,95,6,.08);padding:10px 14px;font-size:14px;max-width:75ch}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 0}
+.spec{border:1px solid var(--line);border-radius:4px;padding:10px 14px}
+.spec b{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:500}
+.spec span{font-size:14px;color:var(--muted)}
+figure{margin:16px 0;padding:0}
+figure img,figure video,figure svg{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:75ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid2 video{width:100%;max-width:420px;max-height:360px;height:auto;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block;margin:0 auto}
+.placeholder{border:2px dashed var(--line);border-radius:4px;padding:28px;text-align:center;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}
+pre{background:var(--code-bg);color:var(--code-ink);padding:16px;border-radius:4px;overflow-x:auto;font:13px/1.55 "IBM Plex Mono",monospace;margin:8px 0 16px}
+code{font-family:"IBM Plex Mono",monospace}
+.status{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #ffffff;
-}
-
-canvas {
-    display: block;
-}
-
-/* Loading screen */
-
-#loading-screen {
-    position: fixed;
-    inset: 0;
-    background: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-    transition: opacity 0.6s ease;
-}
-
-#loading-container {
-    width: 220px;
-    text-align: center;
-}
-
-#loading-text {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    color: #555;
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-}
-
-#progress-background {
-    width: 100%;
-    height: 3px;
-    background: #e5e5e5;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#progress-bar {
-    width: 0%;
-    height: 100%;
-    background: #222;
-    transition: width 0.2s ease;
-}
-
+/* 3D viewer */
+.viewer{position:relative;height:clamp(320px,60vh,520px);background:var(--viewer-bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.viewer canvas:active{cursor:grabbing}
+.viewer-msg{position:absolute;inset:0;background:var(--viewer-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;color:#555;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;transition:opacity .6s ease;pointer-events:none;z-index:3}
+.bar{width:220px;height:3px;background:#e5e5e5;border-radius:10px;overflow:hidden;margin-top:16px}
+.bar div{width:0;height:100%;background:#222;transition:width .2s ease}
+.viewer-tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
+.viewer-tools button{font:13px "IBM Plex Sans",system-ui,sans-serif;padding:6px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.viewer-tools button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
-
 <body>
 
-<div id="loading-screen">
-    <div id="loading-container">
-        <div id="loading-text">LOADING MODEL</div>
-        <div id="progress-background">
-            <div id="progress-bar"></div>
-        </div>
+<header class="hero">
+  <div class="wrap">
+    <p class="course">Mechatronics I | Final Project</p>
+    <h1>Dual-Axis Solar Tracking Panel</h1>
+    <p class="team">Sachin Lalka &amp; Jaylin Sambuaga</p>
+  </div>
+</header>
+
+<nav aria-label="Page sections">
+  <div class="wrap">
+    <a href="#description">Description</a>
+    <a href="#video">Video</a>
+    <a href="#model">3D model</a>
+    <a href="#system">System diagram</a>
+    <a href="#circuit">Circuit &amp; BOM</a>
+    <a href="#code">Code</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#progress">Check-ins</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="description">
+  <h2>Project Description</h2>
+  <h3>Original goal</h3>
+  <p>Build a solar panel tracking system that continuously points itself in the direction of the most light. It works by using 4 LDRs in each corner to compare light levels, and then uses servos to angle to panel until all 4 LDR values are the same. This project is a way to learn the Arduino and its related systems, and it demonstrates how tracking can make solar energy more affordable and efficient.</p>
+  
+  <h3>What we built</h3>
+  <p>A 3D-printed dual-axis solar tracker. The Arduino read the values from the LDRs, works out which side is receiving the most lights and then drives the servos through a PWM servo driver to tilt the panel towards that direction. Instead of using the common rotate and pan design, we used two pairs of servo motors with each pair tilting the panel in one axis. This design was chosen as it allows the panel to reach any orientation without worrying about the wires being tangled around a rotation base.</p>
+</section>
+
+<section id="video">
+  <h2>Video Demo</h2>
+  <!-- Replace with your embedded video (YouTube/Drive embed or <video controls src="...">) -->
+  <div class="placeholder">Embed final demo video here</div>
+</section>
+
+<section id="model">
+  <h2>CAD Model</h2>
+  <div class="viewer" id="viewer">
+    <div class="viewer-tools">
+      <button type="button" id="btn-pan" aria-pressed="false">Pan</button>
+      <button type="button" id="btn-reset">Reset view</button>
     </div>
-</div>
+    <div class="viewer-msg" id="viewer-msg">
+      <div id="viewer-text">LOADING MODEL</div>
+      <div class="bar"><div id="progress-bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <h2>System Diagram</h2>
+  <figure>
+    <svg viewBox="0 0 760 230" role="img" aria-label="Signal diagram: four LDRs feed the Arduino, which sends I2C commands to a PWM servo driver that drives four servos" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif" font-size="14">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5cab"/></marker></defs>
+      <g fill="#fff" stroke="#0b5cab" stroke-width="1.5">
+        <rect x="10" y="30" width="150" height="60" rx="3"/>
+        <rect x="10" y="130" width="150" height="60" rx="3"/>
+        <rect x="260" y="70" width="170" height="90" rx="3" fill="#e7f0fb"/>
+        <rect x="520" y="70" width="110" height="90" rx="3"/>
+        <rect x="660" y="70" width="90" height="90" rx="3"/>
+      </g>
+      <g fill="#1b2430" text-anchor="middle">
+        <text x="85" y="55">LDR 1 &amp; 2</text><text x="85" y="75" font-size="12" fill="#5b6778">top-left, top-right</text>
+        <text x="85" y="155">LDR 3 &amp; 4</text><text x="85" y="175" font-size="12" fill="#5b6778">bottom-left, bottom-right</text>
+        <text x="345" y="108">Arduino</text><text x="345" y="128" font-size="12" fill="#5b6778">compare LDRs, decide tilt</text>
+        <text x="575" y="108">PWM servo</text><text x="575" y="126">driver</text>
+        <text x="705" y="108">4 servos</text><text x="705" y="126" font-size="12" fill="#5b6778">2 pairs</text>
+      </g>
+      <g stroke="#0b5cab" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+        <path d="M160 60 H210 V100 H258"/><path d="M160 160 H210 V130 H258"/>
+        <path d="M430 115 H518"/><path d="M630 115 H658"/>
+      </g>
+      <g fill="#5b6778" font-size="12" text-anchor="middle">
+        <text x="195" y="22">analog in</text><text x="474" y="105">I2C</text><text x="644" y="105">PWM</text>
+      </g>
+    </svg>
+    <figcaption>Inputs: four analog LDR voltages. Processing: the Arduino compares the readings. Outputs: servo angles sent over I2C to the PWM driver. Servos in each pair move in mirrored directions because they are physically linked.</figcaption>
+  </figure>
+</section>
+
+<section id="circuit">
+  <h2>Circuit Diagram and Design</h2>
+  <!-- Replace with your schematic image -->
+  <div class="placeholder">Insert schematic image here (LDR voltage dividers, Arduino pins, PWM driver, servos, power)</div>
+  <p class="note">Basic outline of the system. This will be updated with a more detailed schematic.</p>
+
+  <h3>Bill of Materials (BOM)</h3>
+  <!-- Fill in your real parts, quantities, and costs -->
+  <table>
+    <thead><tr><th>Part</th><th>Qty</th><th>Purpose</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Arduino Uno</td><td>1</td><td>Microcontroller</td><td>$11.99</td></tr>
+      <tr><td>LDR Photoresistors</td><td>4</td><td>Light sensing</td><td>$0.29</td></tr>
+      <tr><td>2kΩ Resistors</td><td>4</td><td>Voltage dividers for LDRs</td><td>$0.22</td></tr>
+      <tr><td><a href="https://www.amazon.com/dp/B0CFJW653X?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">22 Gauge Wire</a></td><td>1</td><td>Wiring the LDRs</td><td>$12.99</td></tr>
+      <tr><td><a href="https://www.amazon.com/Micro-Servos-Helicopter-Airplane-Controls/dp/B07MLR1498/ref=sr_1_2?crid=2F81LUNYMPMYX&dib=eyJ2IjoiMSJ9.V6Lnlep--LkoBecmxD8idqmwTrZqJCnsuODSG7ZGMEqUKW_NSXkcGEX9acV3oZlxk5FUTZQTNWsL3xx4tW31dz4dOaOw1wPYcssY_C8JmPlHh-VTU8OYdNCaYwyb_plk7Yn0zhmC21WHSjJCCDY7uu74mN-TISqUKJpAnnzDdyzBhHKctrlYUYGWhsnTjqfzobscfxWHOqom-W0z1fR-3Yb-TSROLoVnJ--HcyW73CuFxXYSooruQlSNXqDhcQ7mUWnkUsfVguOdr9NVHtBcPYLRLJyhp1n3CQku64iPuOk.swUavPNLxurKkj2pr2cVgnrs6N5XNs3KxmZBpzCBre0&dib_tag=se&keywords=9g%2Bservo%2Bmotor&qid=1796532265&sprefix=9g%2Bservo%2Bmotor%2Caps%2C131&sr=8-2&th=1">9G Servo Motors</a></td><td>4</td><td>Panel tilt</td><td>$7.98</td></tr>
+      <tr><td><a href="https://www.amazon.com/Dorhea-PCA9685-Interface-Controller-Raspberry/dp/B07RMTN4NZ/ref=sr_1_1?crid=OXB8LZ6G2Q5Z&dib=eyJ2IjoiMSJ9.wssrvYzmPxMlauJhvIFpcJVrYDUM8NX8xnlxFR1p7CFXUrQLm8qDr7Dy-PzmkXd-a7fHGP980Vm4KH8iQcViOR9iVUeQgLSXcGB8Am9hTtvi7fMpjnG4ir0FtT-cl0iHuq4rsRhAUpLCxfpSMJfpeV_yby8fTR7pheRmI5EFJxG4zY11xa_qqNzpykAQnQ453gp2lhYZ7mSSLcSuPvDltecIFJCUq1m4F3YIoOyYhIM.F0LL9WJRiVWddYjgzfyPDU2P0ama3pySE_Kuyzu6WDQ&dib_tag=se&keywords=pca%2B9685&qid=1796532381&sprefix=pca%2B9685%2Caps%2C141&sr=8-1&th=1">PCA 9685 Servo Driver</a></td><td>1</td><td>Drives the servos</td><td>$6.59</td></tr>
+      <tr><td><a href="https://www.amazon.com/dp/B0FPLPJR6Y?ref=ppx_yo2ov_dt_b_fed_asin_title">5V 2A Power Supply</a></td><td>1</td><td>Power for servo driver</td><td>$9.98</td></tr>
+      <tr><td>3D-Printed Housing</td><td>1</td><td>Frame and gimbal</td><td>$4.07</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="code">
+  <h2>Programming and Code</h2>
+
+  <h3>LDR reading test</h3>
+  <p>Reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor, which is used for tracking.</p>
+<pre><code>// Paste LDR reading code here
+</code></pre>
+
+  <h3>Servo test</h3>
+  <p>Initializes the PWM servo driver and sets all servos to 90 degrees (straight up). After a few seconds, the servos sweep from left to right, with every other servo sweeping in reverse because they are physically linked.</p>
+<pre><code>// Paste servo test code here
+</code></pre>
+
+  <h3>Tracking algorithm</h3>
+<pre><code>// Paste final tracking code here
+</code></pre>
+
+  <p class="note"><b>Credits:</b> List any sample code, libraries (for example the Adafruit PWM Servo Driver library), the Arduino documentation, and any AI tools used, and what each was used for.</p>
+</section>
+
+<section id="reflection">
+  <h2>Reflection and Future Improvements</h2>
+  <h3>What went well</h3>
+  <p>This project went very well, with only minor delays during development. The coding went especially well: it was straightforward, and we used the Arduino documentation to learn more about functions so we could implement them better.</p>
+  <h3>What was difficult</h3>
+  <p>The hardest part was creating the initial design, since we wanted a product that avoided tangled wires, a problem many other designs have. Soldering and wiring all the components was also difficult, because the design was very compact, which made it hard to solder and route the wires.</p>
+  <h3>What we learned</h3>
+  <p>We learned how to control actuators based on input signals, and how to process that information efficiently.</p>
+  <h3>Improvements and next steps</h3>
+  <p>We would have liked to use an actual solar panel to power the Arduino and servo controller, making the whole product self-sustaining. The design could easily become a real product, since the basic design and algorithms scale up to a full-size solar panel.</p>
+  <p>We would also have used a photodiode instead of an LDR. The LDR output was not the highest quality, so much more time went into calibration in the code, and the final tracking was not perfect. A phototransistor would be another option, since it is more sensitive than an LDR and has a faster response time, which would also improve tracking.</p>
+</section>
+
+<section id="progress">
+  <h2>Project Check-ins</h2>
+
+  <h3>Check-in #1 <span class="status">Week 1</span></h3>
+  <p>After the first week, we had obtained all the necessary components. We completed the CAD model and began assembling some of the key parts, including the 3D-printed housing and the wiring. We also created an initial code framework, which should allow a relatively smooth coding process once the hardware is fully assembled. We were testing and calibrating the LDRs to make sure they function properly before installation. We met our goals and were on track to finish before the deadline, leaving more time to troubleshoot and improve the final product.</p>
+  <p>We researched similar Arduino projects. Many use the same principle of four LDRs and servos moving the panel toward the most light. However, those systems use two servos, one for spinning the panel and the other for tilting it, so they can only spin a couple of times before the wires tangle. Our design uses two pairs of servos, with each pair angling the panel in one direction. This lets us angle the panel in any direction without tangled wires, and the coding should not be much harder since two of the servos simply follow the other two. Unlike our low-cost prototype, which uses LDRs and small servo motors, commercial solar trackers use photodiodes, GPS and astronomical tracking algorithms, and heavy-duty linear actuators or DC motors designed for outdoor loads.</p>
+  <div class="grid2">
+    <figure>
+      <div class="placeholder">Image: one-servo-rotate / one-servo-tilt design</div>
+      <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle.</figcaption>
+    </figure>
+    <figure>
+      <div class="placeholder">Image: commercial solar tracker</div>
+      <figcaption>An actual solar tracking panel: much bigger and heavy duty.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <div class="placeholder">Image: our CAD design</div>
+    <figcaption>Our design uses two pairs of servo motors to tilt the panel into any orientation. A gap in the center lets the LDR and servo wiring pass through without tangling. At the bottom are the USB port for the Arduino and the power port for the servo PWM driver.</figcaption>
+  </figure>
+  <p>The LDR code from this stage had not yet been tested because the LDRs were not soldered in, but it should work.</p>
+
+  <h3>Check-in #2 <span class="status">Week 2</span></h3>
+  <p>After the second week, we had made good progress and were on track. All the LDRs were soldered and wired, and the Arduino could read the inputs from all of them. The entire module was built, with all 3D-printed parts assembled, all electronics added, and everything wired up. We also got the servos working with simple code that sweeps all four from max left to max right. We started on the tracking algorithm, with the servos able to track light in one direction, and will keep refining it so the final tracking works as well as possible.</p>
+  <div class="grid2">
+    <figure>
+      <video controls src="ldr_values.mp4"></video>
+      <figcaption>LDR values being read by the Arduino.</figcaption>
+    </figure>
+    <figure>
+      <video controls src="PXL_20261128_205943149.mp4"></video>
+      <figcaption>Our progress in the middle of the third week, with tracking working and the code mostly completed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+<footer>Mechatronics I Project | Sachin Lalka &amp; Jaylin Sambuaga</footer>
 
 <script type="module">
-
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-import { GLTFLoader } from
-'three/addons/loaders/GLTFLoader.js';
+// ---- 3D viewer settings ------------------------------------------------
+const MODEL_URL  = './solar_module.glb';  // GLB file, same folder as this page
+const SPIN_SPEED = 0.7;                   // auto-rotate speed
+const RESUME_MS  = 3000;                  // ms after letting go before spinning resumes
+// -----------------------------------------------------------------------
 
-import { OrbitControls } from
-'three/addons/controls/OrbitControls.js';
+const box = document.getElementById('viewer');
+const msg = document.getElementById('viewer-msg');
+const msgText = document.getElementById('viewer-text');
+const bar = document.getElementById('progress-bar');
+const btnPan = document.getElementById('btn-pan');
+const btnReset = document.getElementById('btn-reset');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-// =====================================
-// SCENE
-// =====================================
-
+// Scene
 const scene = new THREE.Scene();
-
 scene.background = new THREE.Color(0xffffff);
 
+// Camera
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10000);
 
-// =====================================
-// CAMERA
-// =====================================
-
-const camera = new THREE.PerspectiveCamera(
-    40,
-    window.innerWidth / window.innerHeight,
-    0.01,
-    10000
-);
-
-
-// =====================================
-// RENDERER
-// =====================================
-
+// Renderer
 const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    powerPreference: "high-performance"
+  antialias: true,
+  powerPreference: 'high-performance'
 });
-
-renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-);
-
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-);
-
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
 renderer.toneMappingExposure = 0.85;
+box.insertBefore(renderer.domElement, box.firstChild);
 
-document.body.appendChild(renderer.domElement);
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 
-
-// =====================================
-// LIGHTING
-// =====================================
-
-// Soft ambient illumination
-
-scene.add(
-    new THREE.AmbientLight(0xffffff, 0.8)
-);
-
-
-// Main directional lighting
-
-const mainLight = new THREE.DirectionalLight(
-    0xffffff,
-    1.5
-);
-
+const mainLight = new THREE.DirectionalLight(0xffffff, 1.5);
 mainLight.position.set(5, 8, 7);
-
 scene.add(mainLight);
 
-
-// Secondary lighting
-
-const fillLight = new THREE.DirectionalLight(
-    0xffffff,
-    0.5
-);
-
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
 fillLight.position.set(-5, 3, -5);
-
 scene.add(fillLight);
 
-
-// =====================================
-// CONTROLS
-// =====================================
-
-const controls = new OrbitControls(
-    camera,
-    renderer.domElement
-);
-
+// Controls
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
-
 controls.enableZoom = true;
 controls.enablePan = true;
-
-controls.autoRotate = true;
-controls.autoRotateSpeed = 0.7;
-
-
-// =====================================
-// LOADING SCREEN
-// =====================================
-
-const loadingScreen =
-document.getElementById("loading-screen");
-
-const progressBar =
-document.getElementById("progress-bar");
-
-
-// =====================================
-// LOAD MODEL
-// =====================================
-
-const loader = new GLTFLoader();
-
-loader.load(
-
-    './solar_module.glb',
-
-    function(gltf) {
-
-        const model = gltf.scene;
-
-        // Add original model without changing materials
-
-        model.updateMatrixWorld(true);
-
-
-        // Calculate dimensions
-
-        const box = new THREE.Box3()
-            .setFromObject(model);
-
-        const center = box.getCenter(
-            new THREE.Vector3()
-        );
-
-        const size = box.getSize(
-            new THREE.Vector3()
-        );
-
-
-        const maxDimension = Math.max(
-            size.x,
-            size.y,
-            size.z
-        );
-
-
-        if (!Number.isFinite(maxDimension) ||
-            maxDimension <= 0) {
-
-            throw new Error("Invalid model dimensions");
-
-        }
-
-
-        // Center model
-
-        model.position.sub(center);
-
-        scene.add(model);
-
-
-        // Calculate camera distance
-
-        const fov = THREE.MathUtils.degToRad(
-            camera.fov
-        );
-
-        const distance = (maxDimension / 2) /
-            Math.tan(fov / 2) * 1.8;
-
-
-        camera.position.set(
-            distance,
-            distance * 0.65,
-            distance
-        );
-
-
-        camera.near = maxDimension / 1000;
-
-        camera.far = maxDimension * 1000;
-
-        camera.updateProjectionMatrix();
-
-
-        // Set rotation center
-
-        controls.target.set(0, 0, 0);
-
-        controls.minDistance = maxDimension * 0.5;
-
-        controls.maxDistance = maxDimension * 10;
-
-        controls.update();
-
-
-        console.log("MODEL LOADED");
-        console.log("Dimensions:", size);
-
-
-        // Hide loading screen
-
-        loadingScreen.style.opacity = "0";
-
-        setTimeout(() => {
-            loadingScreen.style.display = "none";
-        }, 600);
-
-    },
-
-
-    // Loading progress
-
-    function(progress) {
-
-        if (progress.total > 0) {
-
-            progressBar.style.width =
-                (progress.loaded / progress.total * 100) + "%";
-
-        }
-
-    },
-
-
-    // Error handling
-
-    function(error) {
-
-        console.error("GLB LOAD ERROR:", error);
-
-        document.getElementById("loading-text")
-            .textContent = "MODEL FAILED TO LOAD";
-
-    }
-
-);
-
-
-// =====================================
-// ANIMATION
-// =====================================
-
-function animate() {
-
-    requestAnimationFrame(animate);
-
-    controls.update();
-
-    renderer.render(scene, camera);
-
-}
-
-animate();
-
-
-// =====================================
-// RESIZE
-// =====================================
-
-window.addEventListener("resize", () => {
-
-    camera.aspect =
-        window.innerWidth / window.innerHeight;
-
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
-
+controls.screenSpacePanning = true;
+controls.autoRotate = !reduce;
+controls.autoRotateSpeed = SPIN_SPEED;
+
+// Pause auto-rotate while user interacts, resume after RESUME_MS
+let resumeTimer;
+controls.addEventListener('start', () => {
+  clearTimeout(resumeTimer);
+  controls.autoRotate = false;
+});
+controls.addEventListener('end', () => {
+  clearTimeout(resumeTimer);
+  if (!reduce) {
+    resumeTimer = setTimeout(() => {
+      controls.autoRotate = true;
+    }, RESUME_MS);
+  }
 });
 
-</script>
+// Pan toggle: left-drag pans instead of rotating
+btnPan.addEventListener('click', () => {
+  const on = btnPan.getAttribute('aria-pressed') !== 'true';
+  btnPan.setAttribute('aria-pressed', on);
+  controls.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  controls.touches.ONE = on ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+});
 
+// Resize to the container
+function resize() {
+  const w = box.clientWidth;
+  const h = box.clientHeight;
+  if (w === 0 || h === 0) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(box);
+resize();
+
+// Reset view
+let home = null;
+btnReset.addEventListener('click', () => {
+  if (!home) return;
+  camera.position.copy(home.pos);
+  controls.target.copy(home.target);
+  controls.update();
+});
+
+// Load model
+const loader = new GLTFLoader();
+loader.load(
+  MODEL_URL,
+  function (gltf) {
+    const model = gltf.scene;
+    model.updateMatrixWorld(true);
+
+    // Calculate dimensions
+    const boundingBox = new THREE.Box3().setFromObject(model);
+    const center = boundingBox.getCenter(new THREE.Vector3());
+    const size = boundingBox.getSize(new THREE.Vector3());
+    const maxDimension = Math.max(size.x, size.y, size.z);
+
+    if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+      msgText.textContent = 'MODEL FAILED TO LOAD';
+      return;
+    }
+
+    // Center model
+    model.position.sub(center);
+    scene.add(model);
+
+    // Calculate camera distance
+    const fov = THREE.MathUtils.degToRad(camera.fov);
+    const distance = (maxDimension / 2) / Math.tan(fov / 2) * 1.8;
+
+    camera.position.set(distance, distance * 0.65, distance);
+    camera.near = maxDimension / 1000;
+    camera.far = maxDimension * 1000;
+    camera.updateProjectionMatrix();
+
+    // Set rotation center
+    controls.target.set(0, 0, 0);
+    controls.minDistance = maxDimension * 0.5;
+    controls.maxDistance = maxDimension * 10;
+    controls.update();
+
+    home = {
+      pos: camera.position.clone(),
+      target: controls.target.clone()
+    };
+
+    console.log('MODEL LOADED');
+    console.log('Dimensions:', size);
+
+    // Hide loading screen
+    msg.style.opacity = '0';
+    setTimeout(() => {
+      msg.style.display = 'none';
+    }, 600);
+  },
+  function (progress) {
+    if (progress.total > 0) {
+      bar.style.width = (progress.loaded / progress.total * 100) + '%';
+    }
+  },
+  function (error) {
+    console.error('GLB LOAD ERROR:', error);
+    msgText.textContent = 'MODEL FAILED TO LOAD';
+  }
+);
+
+// Animation loop
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
 </body>
 </html>
