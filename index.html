@@ -177,7 +177,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
 <section id="circuit">
   <h2>Circuit Diagram and Design</h2>
-  <!-- Replace with your schematic image -->
   <figure>
     <img
       src="./circuit_diagram.png"
@@ -208,7 +207,179 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 <section id="code">
   <h2>Programming and Code</h2>
   <h3>Tracking algorithm</h3>
-<pre><code>// Paste final tracking code here
+<pre><code class="language-arduino">// Solar tracking algorithm
+
+#include <Wire.h>
+#include <Adafruit_PWMServoDriver.h>
+
+// Create the PCA9685 servo controller object
+Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver();
+
+// Analog pins connected to the four LDRs
+const int LDR_PINS[4] = {A0, A1, A2, A3};
+
+// PCA9685 channels connected to each servo
+#define SERVO0 12
+#define SERVO1 13
+#define SERVO2 14
+#define SERVO3 15
+
+// Minimum and maximum PWM pulse lengths
+#define SERVOMIN 170
+#define SERVOMAX 580
+
+// Movement limits for servos 0 and 1
+int MIN_01 = 40;
+int MAX_01 = 115;
+int CENTER_01 = 75;
+
+// Movement limits for servos 2 and 3
+int MIN_23 = 40;
+int MAX_23 = 105;
+int CENTER_23 = 70;
+
+// Minimum light difference required before movement
+int threshold = 50;
+
+// Controls servo movement speed
+int STEP_DELAY = 4;
+int STEP_SIZE = 1;
+
+// Controls how often LDR values are printed
+unsigned long SERIAL_INTERVAL = 500;
+unsigned long lastSerialTime = 0;
+
+// Stores current servo positions
+int angle01 = CENTER_01;
+int angle23 = CENTER_23;
+
+// Converts servo angle into PWM pulse
+int angleToPulse(int angle) {
+  return map(angle, 0, 180, SERVOMIN, SERVOMAX);
+}
+
+// Controls servos 0 and 1 as a linked pair
+void moveServos01(int angle) {
+  pwm.setPWM(SERVO0, 0, angleToPulse(angle));
+  pwm.setPWM(SERVO1, 0, angleToPulse(180 - angle));
+}
+
+// Controls servos 2 and 3 as a linked pair
+void moveServos23(int angle) {
+  pwm.setPWM(SERVO2, 0, angleToPulse(angle));
+  pwm.setPWM(SERVO3, 0, angleToPulse(180 - angle));
+}
+
+// Gradually moves servos 0 and 1
+void moveTo01(int targetAngle) {
+  targetAngle = constrain(targetAngle, MIN_01, MAX_01);
+
+  if (angle01 < targetAngle)
+    angle01 += STEP_SIZE;
+  else if (angle01 > targetAngle)
+    angle01 -= STEP_SIZE;
+
+  if (abs(targetAngle - angle01) < STEP_SIZE)
+    angle01 = targetAngle;
+
+  angle01 = constrain(angle01, MIN_01, MAX_01);
+  moveServos01(angle01);
+}
+
+// Gradually moves servos 2 and 3
+void moveTo23(int targetAngle) {
+  targetAngle = constrain(targetAngle, MIN_23, MAX_23);
+
+  if (angle23 < targetAngle)
+    angle23 += STEP_SIZE;
+  else if (angle23 > targetAngle)
+    angle23 -= STEP_SIZE;
+
+  if (abs(targetAngle - angle23) < STEP_SIZE)
+    angle23 = targetAngle;
+
+  angle23 = constrain(angle23, MIN_23, MAX_23);
+  moveServos23(angle23);
+}
+
+void trackLight() {
+
+  // Read light intensity from all four LDRs
+  int v0 = analogRead(LDR_PINS[0]);
+  int v1 = analogRead(LDR_PINS[1]);
+  int v2 = analogRead(LDR_PINS[2]);
+  int v3 = analogRead(LDR_PINS[3]);
+
+  // Calculate light levels on each side
+  int leftSide = v0 + v2;
+  int rightSide = v1 + v3;
+
+  int frontSide = v0 + v1;
+  int backSide = v2 + v3;
+
+  // Calculate differences in light intensity
+  int horizontalDifference = leftSide - rightSide;
+  int verticalDifference = frontSide - backSide;
+
+  // Servos 2 and 3 control left/right movement
+  if (horizontalDifference > threshold) {
+    moveTo23(angle23 - STEP_SIZE);
+  }
+  else if (horizontalDifference < -threshold) {
+    moveTo23(angle23 + STEP_SIZE);
+  }
+
+  // Servos 0 and 1 control front/back movement
+  if (verticalDifference > threshold) {
+    moveTo01(angle01 + STEP_SIZE);
+  }
+  else if (verticalDifference < -threshold) {
+    moveTo01(angle01 - STEP_SIZE);
+  }
+
+  // Print the four LDR readings
+  if (millis() - lastSerialTime >= SERIAL_INTERVAL) {
+
+    lastSerialTime = millis();
+
+    // Arrange LDR readings in the same format as the original code
+    char row1[32];
+    char row2[32];
+
+    snprintf(row1, sizeof(row1), "| %-4d      %-4d |", v0, v1);
+    snprintf(row2, sizeof(row2), "| %-4d      %-4d |", v2, v3);
+
+    Serial.println(row1);
+    Serial.println(row2);
+    Serial.println();
+  }
+}
+
+void setup() {
+
+  // Start serial communication
+  Serial.begin(9600);
+
+  // Initialize PCA9685
+  pwm.begin();
+  pwm.setPWMFreq(50);
+
+  delay(500);
+
+  // Move both servo pairs to their starting positions
+  moveServos01(CENTER_01);
+  moveServos23(CENTER_23);
+
+  delay(1000);
+}
+
+void loop() {
+  trackLight();
+
+  // Small delay between tracking updates
+  delay(STEP_DELAY);
+}
+
 </code></pre>
 
   <p class="note"><b>Credits:</b> List any sample code, libraries (for example the Adafruit PWM Servo Driver library), the Arduino documentation, and any AI tools used, and what each was used for.</p>
