@@ -51,6 +51,11 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:100%}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .grid2 video{width:100%;max-width:420px;max-height:360px;height:auto;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block;margin:0 auto}
 .placeholder{border:2px dashed var(--line);border-radius:4px;padding:28px;text-align:center;color:var(--muted);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.grid3 figure{margin:0}
+.grid3 figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.grid3 .placeholder{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+@media (max-width:700px){.grid3{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
 .table-wrap {
   width: 100%;
@@ -368,29 +373,34 @@ void loop() {
   <h3>Check-in #1</h3>
   <p>After the first week, we have obtained all the necessary components for this project. We have completed the CAD model and have begun assembling some of the key parts, including the 3D printed housing and the wiring. We have also created an initial code framework, which should allow for a relatively smooth coding process once the hardware is fully assembled. In addition, we are testing and calibrating the LDRs to ensure they function properly before being installed. We have met our goals and are on track to be finished before our deadline, which will give us more time to troubleshoot and improve our final product.</p>
   <p>We did some research on similar projects to this using an Arduino. Many of them use the same principle of having 4 LDRs and servos, with the servos moving the panel in the direction with the most light. However these systems use two servos, one for spinning the panel and the other for tilting it. This means they can only spin a couple of times before the wires become tangled. We have come up with another design that uses two pairs of servos, where each pair is used to angle the panel in one direction. This lets us angle the panel in any direction without worrying about tangled wires, and the coding should not be much harder as 2 of the servos will just follow the direction of the other 2 servos. Unlike our low-cost prototype which is using LDRs and small servo motors, commercial solar trackers use photodiodes, GPS, astronomical tracking algorithms, and heavy-duty linear actuators or DC motors designed for outdoor loads.</p>
-  <div class="grid2">
-    <figure>
-      <img
-      src="./arduino_tracker.jpg"
-      alt="Normal Arduino servo tracking design"
-      >
-      <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle.</figcaption>
-    </figure>
-    <figure>
-      <img
-      src="./industrial_tracker.png"
-      alt="Industrial solar tracker"
-      >
-      <figcaption>An actual solar tracking panel: much bigger and heavy duty.</figcaption>
-    </figure>
-  </div>
+  <div class="grid3">
   <figure>
-    <img
-      src="./cad_photo.png"
-      alt="Our tracker design"
-      >    
-      <figcaption>Our design uses two pairs of servo motors to tilt the panel into any orientation. A gap in the center lets the LDR and servo wiring pass through without tangling. At the bottom are the USB port for the Arduino and the power port for the servo PWM driver.</figcaption>
+    <img src="./arduino_tracker.jpg" alt="Normal Arduino servo tracking design">
+    <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle.</figcaption>
   </figure>
+  <figure>
+    <img src="./industrial_tracker.png" alt="Industrial solar tracker">
+    <figcaption>An actual solar tracking panel: much bigger and heavy duty.</figcaption>
+  </figure>
+  <figure>
+    <img src="./cad_photo.png" alt="Our tracker design">
+    <figcaption>Our design uses two pairs of servo motors to tilt the panel into any orientation. A gap in the center lets the wiring pass through without tangling.</figcaption>
+  </figure>
+</div>
+<div class="grid3">
+  <figure>
+    <div class="placeholder">Photo of printed part 1</div>
+    <figcaption>Part 1 description.</figcaption>
+  </figure>
+  <figure>
+    <div class="placeholder">Photo of printed part 2</div>
+    <figcaption>Part 2 description.</figcaption>
+  </figure>
+  <figure>
+    <div class="placeholder">Photo of printed part 3</div>
+    <figcaption>Part 3 description.</figcaption>
+  </figure>
+</div>
   <p>The LDR code from this stage had not yet been tested because the LDRs were not soldered in, but it should work.</p>
 
   <h3>Check-in #2</h3>
