@@ -56,6 +56,11 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:100%}
 .grid3 figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .grid3.trackers figure img{aspect-ratio:4/5;object-fit:contain}
 .grid3 .placeholder{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.codevideo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:8px 0 16px}
+.codevideo pre{margin:0;max-height:480px;overflow:auto}
+.codevideo figure{margin:0}
+.codevideo video{width:100%;height:auto;max-height:480px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block}
+@media (max-width:700px){.codevideo{grid-template-columns:1fr}}
 @media (max-width:700px){.grid3{grid-template-columns:1fr}}
 @media (max-width:700px){.grid3{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
@@ -202,99 +207,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
 <section id="code">
   <h2>Programming and Code</h2>
-  <h3>Servo Test</h3>
-  <p>Initializes the PWM servo driver and sets all servos to 90 degrees (straight up). After a few seconds, the servos sweep from left to right, with every other servo sweeping in reverse because they are physically linked.</p>
-<pre><code class="language-arduino">//Servo movement code
-
-#include <Wire.h>
-#include <Adafruit_PWMServoDriver.h>
-
-Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver();
-
-#define SERVO0 12
-#define SERVO1 13
-#define SERVO2 14
-#define SERVO3 15
-
-#define SERVOMIN 170
-#define SERVOMAX 580
-
-int LEFT_LIMIT = 10;
-int RIGHT_LIMIT = 120;
-int CENTER = 70;
-
-// Movement speed
-int STEP_DELAY = 30;
-int STEP_SIZE  = 1;
-
-int currentAngle = CENTER;
-
-// Convert angle to servo pulse
-int angleToPulse(int angle) {
-  return map(angle, 0, 180, SERVOMIN, SERVOMAX);
-}
-
-// Move all four servos
-void moveServos(int angle) {
-  pwm.setPWM(SERVO0, 0, angleToPulse(angle));
-  pwm.setPWM(SERVO1, 0, angleToPulse(180 - angle));
-  pwm.setPWM(SERVO2, 0, angleToPulse(angle));
-  pwm.setPWM(SERVO3, 0, angleToPulse(180 - angle));
-}
-
-// Smooth movement
-void moveTo(int targetAngle) {
-
-  Serial.print("Moving to: ");
-  Serial.println(targetAngle);
-
-  while (currentAngle != targetAngle) {
-
-    if (currentAngle < targetAngle)
-      currentAngle += STEP_SIZE;
-    else
-      currentAngle -= STEP_SIZE;
-
-    // Prevent overshooting target
-    if (abs(targetAngle - currentAngle) < STEP_SIZE)
-      currentAngle = targetAngle;
-
-    moveServos(currentAngle);
-
-    delay(STEP_DELAY);
-  }
-
-  Serial.println("Position reached.");
-}
-
-// Setup
-
-void setup() {
-  Serial.begin(9600);
-
-  pwm.begin();
-  pwm.setPWMFreq(50);
-
-  delay(500);
-
-  // Move all servos to 90 degrees
-  moveTo(CENTER);
-}
-
-// Main movement loop
-void loop() {
-
-  moveTo(LEFT_LIMIT);
-  delay(500);
-
-  moveTo(RIGHT_LIMIT);
-  delay(500);
-
-  moveTo(CENTER);
-  delay(500);
-}
-</code></pre>
-
   <h3>Tracking algorithm</h3>
 <pre><code>// Paste final tracking code here
 </code></pre>
@@ -402,7 +314,6 @@ void loop() {
 }
 </code></pre>
 
-
   <h3>Check-in #2</h3>
   <p>After the second week, we have made significant progress on our project. The entire 3D-printed module has been assembled, with all the electronic components installed and fully wired. Using the code that we developed during the first week, we were able to test all our LDR sensors and have begun to develop the tracking algorithm. Additionally, we wrote and ran a program that tests each servo motor to ensure they are operating properly before moving forward. This test program sweeps all the servos from their maximum left to maximum right position to ensure they can move freely. Moving forward, we will continue to refine the tracking algorithm to improve its accuracy and responsiveness. This will ensure that our final tracker works as effectively and reliably as possible.</p>
   <div class="grid2">
@@ -411,11 +322,110 @@ void loop() {
       <figcaption>LDR values being read by the Arduino.</figcaption>
     </figure>
     <figure>
-      <video controls src="PXL_20261128_205943149.mp4"></video>
+      <video controls src="servo_test.mp4"></video>
       <figcaption>Our progress in the middle of the third week, with tracking working and the code mostly completed.</figcaption>
     </figure>
   </div>
+  <h3>Servo Test</h3>
+  <p>Initializes the PWM servo driver and sets all servos to 90 degrees (straight up). After a few seconds, the servos sweep from left to right, with every other servo sweeping in reverse because they are physically linked.</p>
+  <div class="codevideo">
+<pre><code class="language-arduino">//Servo movement code
+
+#include <Wire.h>
+#include <Adafruit_PWMServoDriver.h>
+
+Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver();
+
+#define SERVO0 12
+#define SERVO1 13
+#define SERVO2 14
+#define SERVO3 15
+
+#define SERVOMIN 170
+#define SERVOMAX 580
+
+int LEFT_LIMIT = 10;
+int RIGHT_LIMIT = 120;
+int CENTER = 70;
+
+// Movement speed
+int STEP_DELAY = 30;
+int STEP_SIZE  = 1;
+
+int currentAngle = CENTER;
+
+// Convert angle to servo pulse
+int angleToPulse(int angle) {
+  return map(angle, 0, 180, SERVOMIN, SERVOMAX);
+}
+
+// Move all four servos
+void moveServos(int angle) {
+  pwm.setPWM(SERVO0, 0, angleToPulse(angle));
+  pwm.setPWM(SERVO1, 0, angleToPulse(180 - angle));
+  pwm.setPWM(SERVO2, 0, angleToPulse(angle));
+  pwm.setPWM(SERVO3, 0, angleToPulse(180 - angle));
+}
+
+// Smooth movement
+void moveTo(int targetAngle) {
+
+  Serial.print("Moving to: ");
+  Serial.println(targetAngle);
+
+  while (currentAngle != targetAngle) {
+
+    if (currentAngle < targetAngle)
+      currentAngle += STEP_SIZE;
+    else
+      currentAngle -= STEP_SIZE;
+
+    // Prevent overshooting target
+    if (abs(targetAngle - currentAngle) < STEP_SIZE)
+      currentAngle = targetAngle;
+
+    moveServos(currentAngle);
+
+    delay(STEP_DELAY);
+  }
+
+  Serial.println("Position reached.");
+}
+
+// Setup
+
+void setup() {
+  Serial.begin(9600);
+
+  pwm.begin();
+  pwm.setPWMFreq(50);
+
+  delay(500);
+
+  // Move all servos to 90 degrees
+  moveTo(CENTER);
+}
+
+// Main movement loop
+void loop() {
+
+  moveTo(LEFT_LIMIT);
+  delay(500);
+
+  moveTo(RIGHT_LIMIT);
+  delay(500);
+
+  moveTo(CENTER);
+  delay(500);
+}
+</code></pre>
+    <figure>
+      <video controls playsinline preload="metadata" src="./first_tracking.mp4"></video>
+      <figcaption>Servo test: all four servos sweeping from left to right.</figcaption>
+    </figure>
+  </div>
 </section>
+      
 
 </main>
 <footer>Mechatronics I Project | Sachin Lalka &amp; Jaylin Sambuaga</footer>
