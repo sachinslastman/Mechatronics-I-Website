@@ -202,60 +202,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 
 <section id="code">
   <h2>Programming and Code</h2>
-
-  <h3>LDR Reading Test</h3>
-  <p>Reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor.</p>
-<pre><code class="language-arduino">//LDR reading code
-  
-const int LDR_PINS[4] = { A0, A1, A2, A3 };  // Location of the LDRs
-const int threshold = 70;
-
-void setup() {
-  Serial.begin(9600);
-}
-
-void loop() {
-  int v0 = analogRead(LDR_PINS[0]);
-  int v1 = analogRead(LDR_PINS[1]);
-  int v2 = analogRead(LDR_PINS[2]);
-  int v3 = analogRead(LDR_PINS[3]);
-
-  int leftSide = v0 + v1;
-  int rightSide = v2 + v3;
-
-  int frontSide = v0 + v2;
-  int backSide = v1 + v3;
-
-  if ((leftSide - threshold) > rightSide) {//poop
-    Serial.println("Moving to the right");
-  }
-  else if ((rightSide - threshold) > leftSide) {
-    Serial.println("Moving to the left");
-  }
-
-  if ((frontSide - threshold) > backSide) {
-    Serial.println("Moving to the back");
-  }
-  else if ((backSide - threshold) > frontSide) {
-    Serial.println("Moving to the front");
-  }
-
-  // Set the length of each line to 32 characters
-  char row1[32];
-  char row2[32];
-
-  // Printing out the values from LDRs in there respective position
-  snprintf(row1, sizeof(row1), "| %-4d      %-4d |", v0, v1);
-  snprintf(row2, sizeof(row2), "| %-4d      %-4d |", v2, v3);
-
-  Serial.println(row1);
-  Serial.println(row2);
-  Serial.println();
-
-  delay(300);
-}
-</code></pre>
-
   <h3>Servo Test</h3>
   <p>Initializes the PWM servo driver and sets all servos to 90 degrees (straight up). After a few seconds, the servos sweep from left to right, with every other servo sweeping in reverse because they are physically linked.</p>
 <pre><code class="language-arduino">//Servo movement code
@@ -403,7 +349,59 @@ void loop() {
     <figcaption>Electronics installed in the body.</figcaption>
   </figure>
 </div>
-  <p>The LDR code from this stage had not yet been tested because the LDRs were not soldered in, but it should work.</p>
+   <h3>LDR Reading Code</h3>
+  <p>Reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor. This code has not been tested yet as the LDRs have not been soldered, however it should work.</p>
+<pre><code class="language-arduino">//LDR reading code
+  
+const int LDR_PINS[4] = { A0, A1, A2, A3 };  // Location of the LDRs
+const int threshold = 70;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int v0 = analogRead(LDR_PINS[0]);
+  int v1 = analogRead(LDR_PINS[1]);
+  int v2 = analogRead(LDR_PINS[2]);
+  int v3 = analogRead(LDR_PINS[3]);
+
+  int leftSide = v0 + v1;
+  int rightSide = v2 + v3;
+
+  int frontSide = v0 + v2;
+  int backSide = v1 + v3;
+
+  if ((leftSide - threshold) > rightSide) {
+    Serial.println("Moving to the right");
+  }
+  else if ((rightSide - threshold) > leftSide) {
+    Serial.println("Moving to the left");
+  }
+
+  if ((frontSide - threshold) > backSide) {
+    Serial.println("Moving to the back");
+  }
+  else if ((backSide - threshold) > frontSide) {
+    Serial.println("Moving to the front");
+  }
+
+  // Set the length of each line to 32 characters
+  char row1[32];
+  char row2[32];
+
+  // Printing out the values from LDRs in there respective position
+  snprintf(row1, sizeof(row1), "| %-4d      %-4d |", v0, v1);
+  snprintf(row2, sizeof(row2), "| %-4d      %-4d |", v2, v3);
+
+  Serial.println(row1);
+  Serial.println(row2);
+  Serial.println();
+
+  delay(300);
+}
+</code></pre>
+</section>
 
   <h3>Check-in #2</h3>
   <p>After the second week, we have made significant progress on our project. The entire 3D-printed module has been assembled, with all the electronic components installed and fully wired. Using the code that we developed during the first week, we were able to test all our LDR sensors and have begun to develop the tracking algorithm. Additionally, we wrote and ran a program that tests each servo motor to ensure they are operating properly before moving forward. This test program sweeps all the servos from their maximum left to maximum right position to ensure they can move freely. Moving forward, we will continue to refine the tracking algorithm to improve its accuracy and responsiveness. This will ensure that our final tracker works as effectively and reliably as possible.</p>
