@@ -370,11 +370,17 @@ void loop() {
   <p>We researched similar Arduino projects. Many use the same principle of four LDRs and servos moving the panel toward the most light. However, those systems use two servos, one for spinning the panel and the other for tilting it, so they can only spin a couple of times before the wires tangle. Our design uses two pairs of servos, with each pair angling the panel in one direction. This lets us angle the panel in any direction without tangled wires, and the coding should not be much harder since two of the servos simply follow the other two. Unlike our low-cost prototype, which uses LDRs and small servo motors, commercial solar trackers use photodiodes, GPS and astronomical tracking algorithms, and heavy-duty linear actuators or DC motors designed for outdoor loads.</p>
   <div class="grid2">
     <figure>
-      <div class="placeholder">Image: one-servo-rotate / one-servo-tilt design</div>
+      <img
+      src="./arduino_tracker.jpg"
+      alt="Normal Arduino servo tracking design"
+      >
       <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle.</figcaption>
     </figure>
     <figure>
-      <div class="placeholder">Image: commercial solar tracker</div>
+      <img
+      src="./industrial_tracker.png"
+      alt="Industrial solar tracker"
+      >
       <figcaption>An actual solar tracking panel: much bigger and heavy duty.</figcaption>
     </figure>
   </div>
