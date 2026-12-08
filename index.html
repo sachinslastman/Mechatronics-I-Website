@@ -115,12 +115,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
   <div class="wrap">
     <a href="#description">Description</a>
     <a href="#video">Video</a>
-    <a href="#model">3D model</a>
-    <a href="#system">System diagram</a>
+    <a href="#model">CAD Model</a>
+    <a href="#system">System Diagram</a>
     <a href="#circuit">Circuit &amp; BOM</a>
     <a href="#code">Code</a>
-    <a href="#reflection">Reflection</a>
     <a href="#progress">Check-ins</a>
+    <a href="#reflection">Reflection</a>
   </div>
 </nav>
 
@@ -385,19 +385,6 @@ void loop() {
   <p class="note"><b>Credits:</b> List any sample code, libraries (for example the Adafruit PWM Servo Driver library), the Arduino documentation, and any AI tools used, and what each was used for.</p>
 </section>
 
-<section id="reflection">
-  <h2>Reflection and Future Improvements</h2>
-  <h3>What went well</h3>
-  <p>This project went very well, with only minor delays during development. The coding went especially well: it was straightforward, and we used the Arduino documentation to learn more about functions so we could implement them better.</p>
-  <h3>What was difficult</h3>
-  <p>The hardest part was creating the initial design, since we wanted a product that avoided tangled wires, a problem many other designs have. Soldering and wiring all the components was also difficult, because the design was very compact, which made it hard to solder and route the wires.</p>
-  <h3>What we learned</h3>
-  <p>We learned how to control actuators based on input signals, and how to process that information efficiently.</p>
-  <h3>Improvements and next steps</h3>
-  <p>We would have liked to use an actual solar panel to power the Arduino and servo controller, making the whole product self-sustaining. The design could easily become a real product, since the basic design and algorithms scale up to a full-size solar panel.</p>
-  <p>We would also have used a photodiode instead of an LDR. The LDR output was not the highest quality, so much more time went into calibration in the code, and the final tracking was not perfect. A phototransistor would be another option, since it is more sensitive than an LDR and has a faster response time, which would also improve tracking.</p>
-</section>
-
 <section id="progress">
   <h2>Project Check-ins</h2>
 
@@ -595,7 +582,19 @@ void loop() {
     </figure>
   </div>
 </section>
-      
+
+<section id="reflection">
+  <h2>Reflection and Future Improvements</h2>
+  <h3>What went well</h3>
+  <p>This project went very well, with only minor delays during development. The coding went especially well: it was straightforward, and we used the Arduino documentation to learn more about functions so we could implement them better.</p>
+  <h3>What was difficult</h3>
+  <p>The hardest part was creating the initial design, since we wanted a product that avoided tangled wires, a problem many other designs have. Soldering and wiring all the components was also difficult, because the design was very compact, which made it hard to solder and route the wires.</p>
+  <h3>What we learned</h3>
+  <p>We learned how to control actuators based on input signals, and how to process that information efficiently.</p>
+  <h3>Improvements and next steps</h3>
+  <p>We would have liked to use an actual solar panel to power the Arduino and servo controller, making the whole product self-sustaining. The design could easily become a real product, since the basic design and algorithms scale up to a full-size solar panel.</p>
+  <p>We would also have used a photodiode instead of an LDR. The LDR output was not the highest quality, so much more time went into calibration in the code, and the final tracking was not perfect. A phototransistor would be another option, since it is more sensitive than an LDR and has a faster response time, which would also improve tracking.</p>
+</section>
 
 </main>
 <footer>Mechatronics I Project | Sachin Lalka &amp; Jaylin Sambuaga</footer>
