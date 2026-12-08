@@ -407,11 +407,11 @@ void loop() {
   <div class="grid3 trackers">
   <figure>
     <img src="./arduino_tracker.jpg" alt="Normal Arduino servo tracking design">
-    <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle.</figcaption>
+    <figcaption>Another solar tracker design, which uses one servo to rotate and another to tilt the panel. The wires will tangle. <br>Source: <a href="https://www.keyestudio.com/products/keyestudio-acrylic-smart-solar-tracker-system-tracking-starter-kit-for-arduino-stem-programming-toys-diy-mobile-phone-charging" target="_blank" rel="noopener noreferrer">Keyestudio Smart Solar Tracker</a></figcaption>
   </figure>
   <figure>
     <img src="./industrial_tracker.png" alt="Industrial solar tracker">
-    <figcaption>An actual solar tracking panel: much bigger and heavy duty.</figcaption>
+    <figcaption>An actual solar tracking panel: much bigger and heavy duty. <br>Source: <a href="https://www.aluminum-window.com/aluminium/aluminium-solar-frame/dual-axis-solar-tracker-ground-mounting-for.html" target="_blank" rel="noopener noreferrer">Aluminum Window Dual Axis Solar Tracker</a></figcaption>
   </figure>
   <figure>
     <img src="./cad_photo.png" alt="Our tracker design">
@@ -432,8 +432,7 @@ void loop() {
     <figcaption>Electronics installed in the body.</figcaption>
   </figure>
 </div>
-   <h3>LDR Reading Code</h3>
-  <p>Reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor. This code has not been tested yet as the LDRs have not been soldered, however it should work.</p>
+  <p>This is our LDR testing code, it reads the raw data from the four photoresistors and prints it in a formatted way to the Arduino Serial Monitor. This code has not been tested yet as the LDRs have not been soldered, however it should work.</p>
 <pre><code class="language-arduino">//LDR reading code
   
 const int LDR_PINS[4] = { A0, A1, A2, A3 };  // Location of the LDRs
