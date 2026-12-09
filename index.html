@@ -129,10 +129,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
 <section id="description">
   <h2>Project Description</h2>
   <h3>Original goal</h3>
-  <p>Build a solar panel tracking system that continuously points itself in the direction of the most light. It works by using 4 LDRs in each corner to compare light levels, and then uses servos to angle to panel until all 4 LDR values are the same. This project is a way to learn the Arduino and its related systems, and it demonstrates how tracking can make solar energy more affordable and efficient.</p>
+  <p>Build a solar panel tracking system that continuously points itself in the direction of the most light. It works by using 4 LDRs in each corner to compare light levels, and then uses servos to angle the panel until all 4 LDR values are the same. This project is a way to learn the Arduino and its related systems, and it demonstrates how tracking can make solar energy more affordable and efficient.</p>
   
   <h3>What we built</h3>
-  <p>A 3D-printed dual-axis solar tracker. The Arduino read the values from the LDRs, works out which side is receiving the most lights and then drives the servos through a PWM servo driver to tilt the panel towards that direction. Instead of using the common rotate and pan design, we used two pairs of servo motors with each pair tilting the panel in one axis. This design was chosen as it allows the panel to reach any orientation without worrying about the wires being tangled around a rotation base.</p>
+  <p>A 3D-printed dual-axis solar tracker. The Arduino reads the values from the LDRs, works out which side is receiving the most light and then drives the servos through a PWM servo driver to tilt the panel towards that direction. Instead of using the common rotate-and-pan design, we used two pairs of servo motors with each pair tilting the panel in one axis. This design was chosen as it allows the panel to reach any orientation without worrying about the wires becoming tangled around a rotation base.</p>
 </section>
 
 <section id="video">
@@ -396,7 +396,7 @@ void loop() {
 
   <h3>Check-in #1</h3>
   <p>After the first week, we have obtained all the necessary components for this project. We have completed the CAD model and have begun assembling some of the key parts, including the 3D printed housing and the wiring. We have also created an initial code framework, which should allow for a relatively smooth coding process once the hardware is fully assembled. In addition, we are testing and calibrating the LDRs to ensure they function properly before being installed. We have met our goals and are on track to be finished before our deadline, which will give us more time to troubleshoot and improve our final product.</p>
-  <p>We did some research on similar projects to this using an Arduino. Many of them use the same principle of having 4 LDRs and servos, with the servos moving the panel in the direction with the most light. However these systems use two servos, one for spinning the panel and the other for tilting it. This means they can only spin a couple of times before the wires become tangled. We have come up with another design that uses two pairs of servos, where each pair is used to angle the panel in one direction. This lets us angle the panel in any direction without worrying about tangled wires, and the coding should not be much harder as 2 of the servos will just follow the direction of the other 2 servos. Unlike our low-cost prototype which is using LDRs and small servo motors, commercial solar trackers use photodiodes, GPS, astronomical tracking algorithms, and heavy-duty linear actuators or DC motors designed for outdoor loads.</p>
+  <p>We did some research on similar projects to this that use an Arduino. Many of them use the same principle of having 4 LDRs and servos, with the servos moving the panel in the direction with the most light. However these systems use two servos, one for spinning the panel and the other for tilting it. This means they can only spin a couple of times before the wires become tangled. We have come up with another design that uses two pairs of servos, where each pair is used to angle the panel in one direction. This lets us angle the panel in any direction without worrying about tangled wires, and the coding should not be much harder as 2 of the servos will just follow the direction of the other 2 servos. Unlike our low-cost prototype which is using LDRs and small servo motors, commercial solar trackers use photodiodes, GPS, astronomical tracking algorithms, and heavy-duty linear actuators or DC motors designed for outdoor loads.</p>
   <div class="grid3 trackers">
   <figure>
     <img src="./arduino_tracker.jpg" alt="Normal Arduino servo tracking design">
@@ -404,7 +404,7 @@ void loop() {
   </figure>
   <figure>
     <img src="./industrial_tracker.png" alt="Industrial solar tracker">
-    <figcaption>An actual solar tracking panel: much bigger and heavy duty. <br>Source: <a href="https://www.aluminum-window.com/aluminium/aluminium-solar-frame/dual-axis-solar-tracker-ground-mounting-for.html" target="_blank" rel="noopener noreferrer">Aluminum Window Dual Axis Solar Tracker</a></figcaption>
+    <figcaption>An actual solar tracking panel: much bigger and  more heavy-duty. <br>Source: <a href="https://www.aluminum-window.com/aluminium/aluminium-solar-frame/dual-axis-solar-tracker-ground-mounting-for.html" target="_blank" rel="noopener noreferrer">Aluminum Window Dual Axis Solar Tracker</a></figcaption>
   </figure>
   <figure>
     <img src="./cad_photo.png" alt="Our tracker design">
@@ -421,7 +421,7 @@ void loop() {
     <figcaption>Our solar panel frame.</figcaption>
   </figure>
   <figure>
-    <img src="./underside.jpg" alt="Electronics in out body">
+    <img src="./underside.jpg" alt="Electronics in our body">
     <figcaption>Electronics installed in the body.</figcaption>
   </figure>
 </div>
@@ -595,10 +595,10 @@ void loop() {
   <h3>What was difficult</h3>
   <p>The hardest part was creating the initial design, since we wanted a tracker that avoided tangled wires, which is a problem many other designs have. Soldering and wiring all the components was also difficult as the design was very compact, which made it hard to solder and route the wires.</p>
   <h3>What we learned</h3>
-  <p>We learned how to control actuators based on input signals and how to process that information efficiently using an Arduino. We also learned about the limitation of an Arduino as it does not have alot of processing power for complex algorithms.</p>
+  <p>We learned how to control actuators based on input signals and how to process that information efficiently using an Arduino. We also learned about the limitation of an Arduino as it does not have a lot of processing power for complex algorithms.</p>
   <h3>Improvements and next steps</h3>
   <p>We would have liked to use an actual solar panel to power the Arduino and servo controller, making the whole product self-sustaining. This design could easily become a real product, since the basic design and algorithms would easily scale up to a full-size solar panel.</p>
-  <p>We would also have liked to use a photodiode instead of an LDR as the LDR output was not the highest quality, so much more time went into calibration the code, and even then, the final tracking was not perfect. A phototransistor would be another option, since it is more sensitive than an LDR and has a faster response time, which would also improve tracking.</p>
+  <p>We would also have liked to use a photodiode instead of an LDR as the LDR output was not the highest quality, so much more time went into calibrating the code, and even then, the final tracking was not perfect. A phototransistor would be another option, since it is more sensitive than an LDR and has a faster response time, which would also improve tracking.</p>
 </section>
 
 </main>
